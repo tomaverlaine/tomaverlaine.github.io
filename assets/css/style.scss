@@ -1,98 +1,209 @@
 ---
 ---
 
-/* 全体 */
+/* =========================================================
+   TOMA VERLAINE — Digital Brutalism
+   Replacement stylesheet for GitHub Pages / Jekyll
+   ========================================================= */
+
+/* Design tokens */
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-text: #171717;
+  --color-red: #d7352a;
+  --color-navy: #202b42;
+  --color-muted: #707070;
+  --color-line: #171717;
+
+  --page-gutter: clamp(20px, 5vw, 76px);
+  --content-width: 72ch;
+  --reading-width-ja: 42em;
+  --reading-width-zh: 40em;
+
+  --font-sans: "Inter", "Noto Sans JP", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+}
+
 html {
-  font-family: "Inter", "Noto Sans JP", "Noto Sans SC", system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  font-size: 100%;   /* was: 16px */
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  letter-spacing: 0.01em;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-size: 1.0rem;
-  line-height: 1.8;
-  letter-spacing: 0.015em;
-  margin: 0;
   display: block !important;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 html:lang(ja) body {
-  font-size: 1rem;
   font-family: "Inter", "Noto Sans JP", "Noto Sans SC", system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 1.9em;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.015em;
 }
 
 html:lang(zh) body {
-  font-size: 1rem;
   font-family: "Inter", "Noto Sans SC", "Noto Sans JP", system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 1.9em;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
 }
 
-/* リンク */
-a { text-decoration: none; border-bottom: none; }
-a:hover { background: #000; color: #000; border-bottom: none; }
+::selection {
+  background: var(--color-red);
+  color: #ffffff;
+}
 
-img { max-width: 100%; height: auto; display: block; margin: 20px 0; }
+/* Links
+   The black-on-black hover treatment is intentional and preserved. */
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+  transition: color 120ms linear, background-color 120ms linear;
+}
 
-.page-content {
+a:hover {
+  background: #000;
+  color: #000;
+  border-bottom: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+/* Images and media */
+img,
+video,
+iframe {
   max-width: 100%;
-  padding-top: 1.2rem;
-  padding-left: clamp(0.5rem, 5vw, 32vw);
 }
 
-/* header */
+img {
+  height: auto;
+  display: block;
+  margin: 1.5rem 0;
+}
+
+hr {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2.5rem 0;
+}
+
+/* Main canvas */
+.page-content {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem var(--page-gutter) 2rem;
+}
+
+/* Shared column:
+   centred, then shifted slightly to the right on wide screens. */
+.site-header,
+.zine,
+.site-footer {
+  width: min(var(--content-width), 100%);
+  margin-left: auto;
+  margin-right: auto;
+  transform: translateX(3vw);
+}
+
+/* Header */
 .site-header {
   all: unset;
   display: block !important;
+  width: min(var(--content-width), 100%);
+  margin: 0 auto 4.5rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+  transform: translateX(3vw);
   font-size: 0.8rem;
-  line-height: 1.0em;
-  margin-top: 0px;
-  margin-bottom: 2.5em;
+  line-height: 1.4;
 }
 
 .site-title {
-  font-size: clamp(1.7rem, 8vw, 3.4rem);   /* was: clamp(2.3rem, 7vw, 3.4rem) */
-  font-weight: 300;
-  letter-spacing: 0.08em;
-  line-height: 1.1em;
   display: block !important;
   width: 100%;
-  margin: 0 auto;
-  transform: rotate(-0.4deg);
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6.8vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  transform: none;
+  overflow-wrap: anywhere;
 }
-.site-title a { color: inherit; text-decoration: none; }
 
-.intro { font-size: 1em; margin: 0 0.4em 0 0.4em; }
+.site-title a {
+  color: inherit;
+  text-decoration: none;
+}
 
+.site-title a:hover {
+  background: #000;
+  color: #000;
+}
 
+.intro {
+  max-width: 48ch;
+  margin: 1.5rem 0 0 0.15rem;
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Language switch */
 .lang-switch {
   display: flex;
-  gap: 0.6em;
-  margin-bottom: 1em;
-  margin-left: -5px;
-  font-size: 0.8em;
-  line-height: 1.1;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .lang-switch a,
 .lang-switch .lang-current {
-  color: #666;
+  color: var(--color-muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 .lang-switch a:hover {
-  color: #111;
-  border-color: #111;
+  color: var(--color-text);
+  border-color: var(--color-text);
 }
 
 .lang-switch .lang-current {
-  color: #111;
+  color: var(--color-text);
   font-weight: 700;
-  border-color: #111;
+  border-color: var(--color-red);
 }
 
 .lang-switch a[aria-current="page"] {
@@ -100,102 +211,331 @@ img { max-width: 100%; height: auto; display: block; margin: 20px 0; }
   cursor: default;
 }
 
+/* Main reading column */
+.zine {
+  max-width: var(--content-width);
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-right: auto;
+}
 
-/* contents */
-.zine { max-width: 72ch; margin: 0 1.4em auto 3%; }
-html:lang(ja) .zine { max-width: 42em; }   /* was: 36em */
-html:lang(zh) .zine { max-width: 40em; }   /* was: 34em */
+html:lang(ja) .zine {
+  max-width: var(--reading-width-ja);
+}
 
-.post-header { margin-bottom: 0; }
+html:lang(zh) .zine {
+  max-width: var(--reading-width-zh);
+}
+
+/* Article heading */
+.post-header {
+  margin-bottom: 2.5rem;
+}
 
 .post-title {
-  font-family: "Source Serif 4", serif;
+  margin: 0.35em 0 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  font-size: clamp(1.5rem, 7vw, 2.4em);
-  line-height: 1;
-  margin-top: 0.8em;
-  margin-right: auto;
-  margin-bottom: 0;
-  margin-left: -10px;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  overflow-wrap: break-word;
 }
 
 html:lang(zh) .post-title {
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
-/* 本文 */
-.zine p { padding-left: 1.1em; }
-
-/* 見出し */
-h2, .zine h2, .zine h3 {
-  font-size: 1.4em;
-  font-weight: 600;
-  margin-top: 2.0em;
-  margin-bottom: 0.0em;
-  margin-left: -0.4em;
-  line-height: 1.1em;
+/* Article body */
+.post-content {
+  max-width: 100%;
 }
+
+.zine p {
+  padding-left: 1.1em;
+  margin-top: 0;
+  margin-bottom: 1.35em;
+}
+
+.zine p + p {
+  margin-top: 0;
+}
+
+.zine h2,
+.zine h3,
+h2 {
+  margin: 2.8em 0 0.8em -0.4em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
 .zine h4 {
-  font-size: 1.2em;
-  font-weight: 400;
-  margin-top: 2.0em;
-  margin-bottom: 0.0em;
-  margin-left: -0.4em;
-  line-height: 1.1em;
+  margin: 2.4em 0 0.7em -0.4em;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
-.license-note { font-size: 0.7em; color: #666; margin: 2.6em 0; line-height: 1.2; }
+.zine blockquote {
+  margin: 2rem 0 2rem 1.1em;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--color-red);
+}
 
-/* ポストナビ */
-.post-nav {
-  display: flex;
-  flex-wrap: wrap;               /* added */
-  gap: 1em;                      /* added */
-  justify-content: space-between;
-  margin-top: 3rem;
+.zine blockquote p {
+  padding-left: 0;
+}
+
+.zine ul,
+.zine ol {
+  padding-left: 2.2em;
+  margin: 1.25em 0;
+}
+
+.zine li {
+  padding-left: 0.2em;
+  margin-bottom: 0.35em;
+}
+
+.zine code {
+  padding: 0.1em 0.3em;
+  background: #f2f2f2;
+  font-size: 0.88em;
+}
+
+.zine pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  background: #f2f2f2;
+  border: 1px solid var(--color-line);
+  line-height: 1.5;
+}
+
+.zine pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.zine table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
   font-size: 0.9em;
 }
-.post-nav a { text-decoration: none; }
 
-/* index */
-.zine-list { list-style: none; padding: 0; }
+.zine th,
+.zine td {
+  padding: 0.65em 0.5em;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.zine th {
+  border-top: 2px solid var(--color-line);
+  font-weight: 700;
+}
+
+/* Index and archive lists */
+.zine-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 .zine-list li {
-  padding: 0.3em 0;              /* was: 0.6em 0 */
-  border-bottom: 1px solid #eee;
+  padding: 0.85em 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.zine-list li:first-child {
+  border-top: 1px solid var(--color-line);
 }
 
 .posts {
-  font-size: 1em;
-  line-height: 1.2;              /* was: 1 */
-  margin-bottom: 0.15em;         /* was: 0.3em */
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.posts a {
+  text-decoration: none;
 }
 
 .post-summary {
-  margin: 0 0 0.6em 1.4em;       /* was: 0 0 1.4em 1.4em */
-  font-size: 0.9em;
-  line-height: 1.3;              /* was: 1.45 */
+  margin: 0.35em 0 0.3em 1.4em;
+  padding-left: 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
 }
 
-
-/* about */
-.social-links {
-  margin-top: 2.4em;
+/* Post navigation */
+.post-nav {
   display: flex;
-  flex-wrap: wrap;                /* added */
-  gap: 1.5em;
-  font-size: 0.95em;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(var(--content-width), 100%);
+  margin: 3.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  transform: translateX(3vw);
 }
 
-/* フッター */
-.site-footer { margin-top: 80px; margin-bottom: 40px; font-size: 0.7em; color: #000; }
-.site-footer a { color: #000; border-bottom: none; }
-.site-footer a:hover { background: #000; color: #000; border-bottom: none; }
+.post-nav a {
+  max-width: 48%;
+  text-decoration: none;
+}
 
-/* 狭い画面での負マージン緩和 */
-@media (max-width: 400px) {
-  .post-title, h2, h3, h4, .zine h2, .zine h3, .zine h4, .lang-switch {
+/* About and social links */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.4rem;
+  font-size: 0.9rem;
+}
+
+/* Small notes and licensing */
+.license-note {
+  margin: 2.6em 0;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 5rem;
+  margin-bottom: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  transform: translateX(3vw);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-text);
+  border-bottom: none;
+}
+
+.site-footer a:hover {
+  background: #000;
+  color: #000;
+  border-bottom: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .site-header,
+  .zine,
+  .site-footer,
+  .post-nav {
+    transform: translateX(2vw);
+  }
+
+  .site-header {
+    margin-bottom: 3.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 20px;
+  }
+
+  .page-content {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .site-header,
+  .zine,
+  .site-footer,
+  .post-nav {
+    transform: none;
+  }
+
+  .site-header {
+    margin-bottom: 2.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .site-title {
+    font-size: clamp(2rem, 10vw, 3.2rem);
+    letter-spacing: -0.07em;
+  }
+
+  .intro {
+    margin-top: 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+  }
+
+  .post-title {
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
+    letter-spacing: -0.04em;
+  }
+
+  .zine p {
+    padding-left: 0.45em;
+  }
+
+  .zine h2,
+  .zine h3,
+  .zine h4,
+  h2 {
     margin-left: 0;
+  }
+
+  .post-nav {
+    margin-top: 2.5rem;
+  }
+
+  .post-nav a {
+    max-width: 100%;
+  }
+
+  .site-footer {
+    margin-top: 3.5rem;
+  }
+
+  .zine table {
+    font-size: 0.82em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
